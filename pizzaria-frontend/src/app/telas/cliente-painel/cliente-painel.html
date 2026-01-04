@@ -1,0 +1,98 @@
+
+    
+<div class="dashboard-container">
+  
+  <header class="dash-header">
+    <div class="header-content">
+      <div class="brand-area">
+        <img src="assets/logo.png" alt="Via Capri" class="dash-logo">
+        <div class="welcome-text">
+          <span class="label">Benvenuto,</span>
+          <h2 *ngIf="nomeCliente">{{ nomeCliente }}</h2>
+          <h2 *ngIf="!nomeCliente">Cliente Vip</h2>
+        </div>
+      </div>
+
+      <nav class="dash-nav">
+        <a routerLink="/meu-painel" class="nav-item active">
+          <i class="fa-solid fa-utensils"></i> Cardápio
+        </a>
+        <a routerLink="/historico-pedidos" class="nav-item">
+          <i class="fa-solid fa-clock-rotate-left"></i> Pedidos
+        </a>
+        <a routerLink="/meu-perfil" class="nav-item">
+          <i class="fa-regular fa-user"></i> Perfil
+        </a>
+        <button (click)="logout()" class="btn-logout">
+          <i class="fa-solid fa-right-from-bracket"></i> Sair
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    
+    <section class="menu-column">
+      <div class="section-title">
+        <h3><i class="fa-solid fa-pizza-slice"></i> Escolha seu sabor</h3>
+        <p>As melhores receitas da Via Capri selecionadas para você.</p>
+      </div>
+
+      <div class="pizza-grid">
+        <div *ngFor="let pizza of pizzas" class="pizza-card">
+          <div class="card-image">
+            <img [src]="pizza.imagem || 'assets/quatro-queijo.webp'" alt="{{ pizza.nome }}">
+            <span class="tag-price">{{ pizza.preco | currency:'BRL' }}</span>
+          </div>
+          
+          <div class="card-details">
+            <h4>{{ pizza.nome }}</h4>
+            <p class="ingredients">{{ pizza.ingredientes }}</p>
+            
+            <button (click)="adicionarAoCarrinho(pizza)" class="btn-add">
+              <i class="fa-solid fa-cart-plus"></i> Adicionar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="cart-column">
+      <div class="cart-card">
+        <div class="cart-header">
+          <h3>Seu Pedido</h3>
+          <i class="fa-solid fa-basket-shopping"></i>
+        </div>
+
+        <div class="cart-body">
+          <div *ngIf="cartService.getItems().length === 0" class="empty-state">
+            <i class="fa-regular fa-face-sad-tear"></i>
+            <p>Sua sacola está vazia.</p>
+            <span>Adicione pizzas deliciosas!</span>
+          </div>
+
+          <ul *ngIf="cartService.getItems().length > 0" class="cart-items">
+            <li *ngFor="let item of cartService.getItems()" class="cart-item">
+              <div class="item-info">
+                <strong>{{ item.nome }}</strong>
+                <span>{{ item.preco | currency:'BRL' }}</span>
+              </div>
+              </li>
+          </ul>
+        </div>
+
+        <div class="cart-footer" *ngIf="cartService.getItems().length > 0">
+          <div class="total-row">
+            <span>Total</span>
+            <strong>{{ cartService.getTotal() | currency:'BRL' }}</strong>
+          </div>
+          
+          <button (click)="finalizarPedido()" class="btn-whatsapp">
+            <i class="fa-brands fa-whatsapp"></i> Enviar Pedido
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+</div>

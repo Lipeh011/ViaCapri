@@ -1,0 +1,188 @@
+// --- Paleta Admin (Mais sóbria e técnica) ---
+$admin-bg: #121212;       // Fundo quase preto
+$card-bg: #ffffff;        // Cartão branco
+$primary-red: #ce2029;    // Vermelho da Marca
+$text-dark: #2c3e50;
+$text-muted: #7f8c8d;
+$border-color: #e0e0e0;
+$font-title: 'Oswald', sans-serif;
+$font-body: 'Roboto', sans-serif;
+
+* { box-sizing: border-box; }
+
+.admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: $admin-bg;
+  // Textura sutil de fundo (opcional)
+  background-image: radial-gradient(#333 1px, transparent 1px);
+  background-size: 20px 20px;
+  padding: 20px;
+  font-family: $font-body;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 450px; // Card mais estreito e focado
+  background-color: $card-bg;
+  border-radius: 12px;
+  padding: 40px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5); // Sombra forte para "flutuar" no escuro
+  border-top: 5px solid $primary-red; // Detalhe visual no topo
+  animation: slideUp 0.5s ease-out;
+
+  @media (max-width: 480px) { padding: 30px 20px; }
+}
+
+// --- Cabeçalho ---
+.brand-header {
+  text-align: center;
+  margin-bottom: 30px;
+
+  .logo {
+    height: 60px;
+    margin-bottom: 15px;
+  }
+
+  .badge-restricted {
+    display: inline-block;
+    background-color: #fce4e4; // Fundo vermelho claro
+    color: $primary-red;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+    
+    i { margin-right: 5px; }
+  }
+
+  h2 {
+    font-family: $font-title;
+    color: $text-dark;
+    margin: 0;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+  }
+
+  p {
+    color: $text-muted;
+    font-size: 0.9rem;
+    margin-top: 5px;
+  }
+}
+
+// --- Inputs ---
+.input-group {
+  margin-bottom: 20px;
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: $text-dark;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  .input-wrapper {
+    position: relative;
+
+    i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #aaa;
+      font-size: 1rem;
+      transition: color 0.3s;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 12px 12px 45px;
+      border: 1px solid $border-color;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: all 0.3s;
+      background-color: #f9f9f9;
+
+      &:focus {
+        outline: none;
+        background-color: #fff;
+        border-color: $primary-red;
+        box-shadow: 0 0 0 3px rgba(206, 32, 41, 0.1);
+      }
+
+      &:focus + i { color: $primary-red; }
+    }
+  }
+}
+
+// --- Mensagem de Erro ---
+.error-message {
+  background-color: #ffebee;
+  color: $primary-red;
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-bottom: 20px;
+  border: 1px solid rgba(206, 32, 41, 0.2);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+
+// --- Botão ---
+.btn-admin {
+  width: 100%;
+  padding: 14px;
+  background-color: $text-dark; // Botão escuro (ou use $primary-red se preferir)
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+
+  &:hover {
+    background-color: $primary-red; // Vira vermelho no hover (alerta)
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(206, 32, 41, 0.3);
+  }
+}
+
+.back-link {
+  text-align: center;
+  margin-top: 20px;
+  
+  a {
+    color: $text-muted;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: color 0.2s;
+    
+    &:hover { color: $text-dark; text-decoration: underline; }
+  }
+}
+
+// --- Footer ---
+.admin-footer {
+  margin-top: 40px;
+  color: #555;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+// Animação de entrada
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

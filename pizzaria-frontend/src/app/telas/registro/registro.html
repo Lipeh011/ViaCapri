@@ -1,0 +1,116 @@
+<div class="register-page">
+  <div class="register-card">
+    
+    <div class="form-side">
+      <div class="brand-header">
+        <img src="assets/logo.png" alt="Via Capri Logo" class="register-logo">
+        <h2>Junte-se a nós</h2>
+        <p>Crie sua conta para pedir a verdadeira pizza italiana.</p>
+      </div>
+
+      <form (ngSubmit)="registrarCliente()">
+        
+        <div class="input-group">
+          <label for="nome">Nome Completo</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-user"></i>
+            <input 
+              type="text" 
+              id="nome" 
+              name="nome"
+              placeholder="Seu nome completo"
+              [(ngModel)]="registroData.nome"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="email">Email (Login)</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-envelope"></i>
+            <input 
+              type="email" 
+              id="email" 
+              name="email"
+              placeholder="seu@email.com"
+              [(ngModel)]="registroData.email"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="cpf">CPF</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-id-card"></i>
+            <input 
+              type="text" 
+              id="cpf" 
+              name="cpf"
+              placeholder="Somente números"
+              [(ngModel)]="registroData.cpf"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="endereco">Endereço Completo</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <input 
+              type="text" 
+              id="endereco" 
+              name="endereco"
+              placeholder="Rua, Nº, Bairro"
+              [(ngModel)]="registroData.endereco"
+              required
+            >
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="senha">Crie uma Senha</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input 
+              type="password" 
+              id="senha" 
+              name="senha"
+              placeholder="Mínimo 6 caracteres"
+              [(ngModel)]="registroData.senha"
+              required
+            >
+          </div>
+        </div>
+
+        <div *ngIf="errorMessage" class="message error">
+          <i class="fa-solid fa-circle-exclamation"></i> {{ errorMessage }}
+        </div>
+        
+        <div *ngIf="successMessage" class="message success">
+          <i class="fa-solid fa-circle-check"></i> {{ successMessage }}
+        </div>
+
+        <button type="submit" class="btn-register">
+          CRIAR MINHA CONTA
+        </button>
+
+        <div class="login-link">
+          <p>Já faz parte da família? <a routerLink="/login-cliente">Faça Login</a></p>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="image-side">
+      <div class="image-overlay">
+        <blockquote>
+          "Ingredientes selecionados <br>para momentos inesquecíveis."
+        </blockquote>
+      </div>
+    </div>
+
+  </div>
+</div>

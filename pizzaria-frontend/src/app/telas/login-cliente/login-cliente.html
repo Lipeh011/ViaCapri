@@ -1,0 +1,72 @@
+<div class="login-page">
+  <div class="login-card">
+    
+    <div class="form-side">
+      <div class="brand-header">
+        <img src="assets/logo.png" alt="Via Capri Logo" class="login-logo">
+        <h2>Bem-vindo</h2>
+        <p>Acesse sua conta para fazer o pedido.</p>
+      </div>
+
+      <form (ngSubmit)="fazerLogin()">
+        
+        <div class="input-group">
+          <label for="email">Email</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-envelope"></i>
+            <input 
+              type="email" 
+              id="email" 
+              name="email"
+              placeholder="exemplo@email.com"
+              [(ngModel)]="loginData.email"
+              required
+              autocomplete="email"
+            >
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="senha">Senha</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input 
+              type="password" 
+              id="senha" 
+              name="senha"
+              placeholder="••••••••"
+              [(ngModel)]="loginData.senha"
+              required
+            >
+          </div>
+        </div> 
+
+        <div class="actions">
+          <a href="#" class="forgot-pass">Esqueceu a senha?</a>
+        </div>
+
+        <div *ngIf="errorMessage" class="error-message">
+          <i class="fa-solid fa-circle-exclamation"></i> {{ errorMessage }}
+        </div>
+
+        <button type="submit" class="btn-login">
+          ACESSAR CONTA
+        </button>
+
+        <div class="register-area">
+          <p>Novo por aqui? <a routerLink="/registro">Crie sua conta</a></p>
+        </div>
+
+      </form>
+    </div>
+
+    <div class="image-side">
+      <div class="image-overlay">
+        <blockquote>
+          "A verdadeira tradição italiana, <br>feita com paixão desde 1975."
+        </blockquote>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,91 @@
+<div class="admin-layout">
+  
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <img src="assets/logo.png" alt="Via Capri Admin" class="admin-logo">
+      <span>Gestão</span>
+    </div>
+
+    <nav class="sidebar-menu">
+      <a routerLink="/admin-painel" class="menu-item">
+        <i class="fa-solid fa-pizza-slice"></i> Gerenciar Pizzas
+      </a>
+      <a routerLink="/gestao-usuarios" class="menu-item active">
+        <i class="fa-solid fa-users-gear"></i> Gerenciar Usuários
+      </a>
+    </nav>
+  </aside>
+
+  <main class="content-area">
+    
+    <header class="top-bar">
+      <h2>Controle de Acesso</h2>
+      <div class="user-info">
+        <span>Administrador</span>
+        <i class="fa-solid fa-circle-user"></i>
+      </div>
+    </header>
+
+    <div class="dashboard-content-centered">
+      
+      <section class="card user-form-card">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-user-plus"></i> Novo Administrador</h3>
+          <p>Cadastre gerentes ou funcionários com acesso ao sistema.</p>
+        </div>
+        
+        <div class="card-body">
+          <form (ngSubmit)="cadastrarUsuario()">
+            
+            <div class="form-row">
+              <div class="form-group col-1">
+                <label for="login">Login de Acesso</label>
+                <div class="input-icon">
+                  <i class="fa-solid fa-user-tag"></i>
+                  <input type="text" id="login" [(ngModel)]="novoUsuario.login" name="login" placeholder="Ex: gerente.noite" required>
+                </div>
+              </div>
+
+              <div class="form-group col-1">
+                <label for="cpf">CPF (Apenas números)</label>
+                <div class="input-icon">
+                  <i class="fa-regular fa-id-card"></i>
+                  <input type="text" id="cpf" [(ngModel)]="novoUsuario.cpf" name="cpf" placeholder="000.000.000-00" required>
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="senha">Senha Inicial</label>
+              <div class="input-icon">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="senha" [(ngModel)]="novoUsuario.senha" name="senha" placeholder="Crie uma senha forte" required>
+              </div>
+            </div>
+
+            <div *ngIf="errorMessage" class="alert error">
+              <i class="fa-solid fa-circle-exclamation"></i> {{ errorMessage }}
+            </div>
+            
+            <div *ngIf="successMessage" class="alert success">
+              <i class="fa-solid fa-circle-check"></i> {{ successMessage }}
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-save full-width">
+                <i class="fa-solid fa-check"></i> Cadastrar Usuário
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </section>
+
+      <div class="info-box">
+        <i class="fa-solid fa-circle-info"></i>
+        <p>Usuários cadastrados aqui terão acesso total ao painel de gestão de pizzas.</p>
+      </div>
+
+    </div>
+  </main>
+</div>

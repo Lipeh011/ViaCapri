@@ -1,0 +1,385 @@
+<div class="main-container">
+  <header class="header">
+  <div class="logo">
+    <img src="assets/logo.png" alt="Via Capri Pizzaria Logo">
+  </div>
+
+  <button class="mobile-toggle" (click)="toggleMenu()">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+  <nav class="navbar" [class.active]="isMenuOpen">
+    
+    <div class="mobile-header">
+      <span>Menu</span>
+      <button class="close-btn" (click)="toggleMenu()">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <ul>
+      <li><a routerLink="/" (click)="closeMenu()">Home</a></li>
+      <li><a routerLink="/menu" (click)="closeMenu()">Menu</a></li>
+      <li><a routerLink="/eventos" (click)="closeMenu()">Eventos</a></li>
+      <li><a routerLink="/sobre" (click)="closeMenu()">Sobre Nós</a></li>
+      <li><a routerLink="/contato" (click)="closeMenu()">Contato</a></li>
+      
+      <li class="mobile-only-btn">
+        <button class="btn-mobile-cta" routerLink="/login-cliente" (click)="closeMenu()">
+          Pedir Agora!
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="cta-header desktop-only">
+    <button class="btn-primary" routerLink="/login-cliente">
+      Pedir Agora!
+    </button>
+  </div>
+
+  <div class="overlay-menu" *ngIf="isMenuOpen" (click)="closeMenu()"></div>
+</header>
+
+  <section class="hero">
+    <div class="hero-grid">
+      
+      <div class="hero-image">
+        <img src="assets/Pizza.webp" alt="Pizza Via Capri">
+      </div>
+
+      <div class="hero-text">
+        <h1> VIA CAPRI PIZZARIA<br><span>DESDE 1975</span></h1>
+        <div class="divider"></div>
+        
+        <p>
+          Descubra a autêntica experiência de saborear uma pizza de verdade na via capri. 
+          Há décadas servindo qualidade na região, nossas pizzas são preparadas com ingredientes frescos e selecionados para criar um sabor único.
+        </p>
+
+        <div class="features">
+          <div class="feature-item">
+            <i class="fa-solid fa-utensils"></i>
+            <span>Salão</span>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-truck"></i>
+            <span>Delivery</span>
+          </div>
+          <div class="feature-item">
+            <i class="fa-solid fa-fire"></i>
+            <span>Forno a Lenha</span> </div>
+        </div>
+
+        <button class="btn-primary large">Saiba Mais</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="categories-section">
+    
+    <div class="cat-card yellow">
+      <div class="cat-img">
+        <img src="assets/deliciosa-pizza-de-pepperoni-uma-delicia-culinaria_632498-24206.avif" alt="Pizzas">
+      </div>
+      <div class="cat-info">
+        <h3>PIZZAS</h3>
+        <p>Para todos os gostos.</p>
+        <a href="#" class="link-underline">Peça Agora</a>
+      </div>
+    </div>
+
+    <div class="cat-card green">
+      <div class="cat-img">
+        <img src="assets/sobremesa.png" alt="Sobremesas">
+      </div>
+      <div class="cat-info">
+        <h3>SOBREMESAS</h3>
+        <p>Doces e muito mais.</p>
+        <a href="#" class="link-underline">Peça Agora</a>
+      </div>
+    </div>
+
+    <div class="cat-card red">
+      <div class="cat-img">
+        <img src="assets/bebidas.png" alt="Bebidas">
+      </div>
+      <div class="cat-info">
+        <h3>BEBIDAS</h3>
+        <p>Refrigerante e brejas.</p>
+        <a href="#" class="link-underline">Peça Agora</a>
+      </div>
+    </div>
+</section>
+
+<section class="about-section">
+  <div class="about-container">
+    
+    <div class="about-image">
+      <img src="assets/majoera.jpeg" alt="Salão da Via Capri">
+    </div>
+
+    <div class="about-content">
+      <h2>TRADIÇÃO E QUALIDADE<br>DESDE 1975</h2>
+      <div class="divider"></div>
+      
+      <p>
+        Na <strong>Via Capri Pizzaria</strong>, a pizza é uma verdadeira arte mantida por gerações. 
+        Cada pizza é cuidadosamente preparada em forno a lenha, resultando em uma explosão de sabores a cada mordida.
+      </p>
+
+      <ul class="benefits-list">
+        <li><i class="fa-solid fa-check"></i> Variedade Irresistível</li>
+        <li><i class="fa-solid fa-check"></i> Atendimento Diferenciado</li>
+        <li><i class="fa-solid fa-check"></i> Ingredientes Frescos</li>
+        <li><i class="fa-solid fa-check"></i> Ambiente Acolhedor</li>
+      </ul>
+
+      <button class="btn-primary">Sobre Nós</button>
+    </div>
+
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <h2>NOSSO MENU</h2>
+    <div class="divider-center"></div>
+    <p>
+      Nosso menu é pensado para proporcionar uma experiência completa e satisfatória.
+      Descubra os sabores que conquistam corações na Via Capri.
+    </p>
+  </div>
+
+  <div class="menu-tabs">
+    <button 
+      (click)="setCategory('pizzas')" 
+      [class.active]="selectedCategory === 'pizzas'">
+      Pizzas Salgadas
+    </button>
+    <button 
+      (click)="setCategory('sobremesas')" 
+      [class.active]="selectedCategory === 'sobremesas'">
+      Pizzas Doces
+    </button>
+    <button 
+      (click)="setCategory('bebidas')" 
+      [class.active]="selectedCategory === 'bebidas'">
+      Bebidas
+    </button>
+  </div>
+
+
+  <div class="menu-grid">
+    <div class="product-card" *ngFor="let item of filteredProducts">
+      <div class="card-image">
+        <img [src]="item.image" [alt]="item.name">
+      </div>
+      <div class="card-content">
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.description }}</p>
+        <span class="price">{{ item.price | currency:'BRL' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px;">
+    <button class="btn-primary large">Ver Cardápio Completo</button>
+  </div>
+</section>
+
+<section class="video-promo">
+  
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="assets/promo-video.mp4" type="video/mp4">
+    Seu navegador não suporta vídeos.
+  </video>
+
+  <div class="overlay"></div>
+
+  <div class="promo-content">
+    
+    <div class="play-button-wrapper">
+      <button class="play-btn">
+        <i class="fa-solid fa-play"></i>
+      </button>
+      <div class="pulse-ring"></div>
+    </div>
+
+    <h2>PARA QUEM É LOUCO POR PIZZA</h2>
+    <div class="divider-center"></div>
+    
+    <p>
+      Na Via Capri, saciamos sua paixão com sabores irresistíveis. 
+      Descubra nossa variedade única e entregue-se a uma experiência gastronômica inesquecível. 
+      Satisfaça seu desejo por pizza aqui!
+    </p>
+
+  </div>
+</section>
+
+<section class="testimonials-section">
+  <div class="section-header">
+    <h2>O QUE FALAM SOBRE NÓS</h2>
+    <div class="divider-center"></div>
+    <p>
+      Aqui você encontrará depoimentos e avaliações que refletem a satisfação
+      daqueles que já experimentaram as pizzas da Via Capri.
+    </p>
+  </div>
+
+  <div class="carousel-container">
+    <div class="carousel-track">
+      <div class="testimonial-card" *ngFor="let item of testimonials">
+        <p class="review-text">{{ item.text }}</p>
+        <div class="card-footer">
+          <div class="author-info">
+            <h4>{{ item.name }}</h4>
+            <span>{{ item.role }}</span>
+          </div>
+          <div class="quote-icon">
+            <i class="fa-solid fa-quote-right"></i>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card" *ngFor="let item of testimonials" aria-hidden="true">
+        <p class="review-text">{{ item.text }}</p>
+        <div class="card-footer">
+          <div class="author-info">
+            <h4>{{ item.name }}</h4>
+            <span>{{ item.role }}</span>
+          </div>
+          <div class="quote-icon">
+            <i class="fa-solid fa-quote-right"></i>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="instagram-section">
+  <div class="section-header">
+    <h2>NOSSO INSTAGRAM</h2>
+    <div class="divider-center"></div>
+    <p>
+       pizzas e momentos únicos. Siga-nos para ficar por dentro das
+      novidades e saborear o melhor da Via Capri. 
+    </p>
+  </div>
+
+  <a href="https://instagram.com/viacapripizzaria" target="_blank" class="insta-profile-link">
+    <div class="insta-icon-wrapper">
+      <i class="fa-brands fa-instagram"></i>
+    </div>
+    <p>@viacapripizzaria</p>
+  </a>
+
+  <div class="insta-feed-grid">
+    <div class="insta-post">
+      <img src="assets/post1.jpg" alt="Pizza Salgada Via Capri">
+      <div class="post-overlay">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+    </div>
+    <div class="insta-post">
+      <img src="assets/post2.webp" alt="Pizza Doce Via Capri">
+      <div class="post-overlay">
+        <i class="fa-solid fa-heart"></i>
+      </div>
+    </div>
+    <div class="insta-post video-post">
+      <img src="assets/post4.jpeg" alt="Vídeo Promocional">
+      <div class="post-overlay">
+        <i class="fa-solid fa-play"></i>
+      </div>
+    </div>
+    <div class="insta-post"><img src="assets/post3.jpg" alt="Post"><div class="post-overlay"><i class="fa-solid fa-heart"></i></div></div>
+    <div class="insta-post"><img src="assets/post5.jpeg" alt="Post"><div class="post-overlay"><i class="fa-solid fa-heart"></i></div></div>
+    <div class="insta-post"><img src="assets/post6.jpeg" alt="Post"><div class="post-overlay"><i class="fa-solid fa-heart"></i></div></div>
+  </div>
+</section>
+
+<div class="contact-container" id="contato">
+    <section class="contact-section">
+        <h2>Entre em contato</h2>
+        <form>
+            <input type="text" name="nome" placeholder="Seu Nome" required>
+            <input type="email" name="email" placeholder="Seu Email" required>
+            <textarea name="mensagem" rows="5" placeholder="Sua Mensagem" required></textarea>
+            <button type="submit">Enviar Mensagem</button>
+        </form>
+    </section>
+    <div class="map-container">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.8427249194735!2d-122.4194154851012!3d37.77492977975879!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085809c5e5ef37d%3A0x0!2zMzfCsDQ2JzI5LjgiTiAxMjLCsDI1JzEyLjciVw!5e0!3m2!1sen!2sbr!4v1618585154289!5m2!1sen!2sbr"
+            allowfullscreen=""
+            loading="lazy">
+        </iframe>
+    </div>
+</div>
+
+<footer class="footer-section">
+  <div class="footer-container">
+
+    <div class="footer-col logo-col">
+      <div class="logo">
+        <img src="assets/logo.png" alt="Via Capri Pizzaria Logo">
+      </div>
+      <p class="since">
+        Desde 1975 
+      </p>
+      <p>
+        A tradição da verdadeira pizza artesanal. Fazendo história na região da <strong>MARAJOARA</strong>.
+      </p>
+    </div>
+
+    <div class="footer-col contact-col">
+      <h3>Contato e Pedidos</h3>
+      <ul>
+        <li>
+          <i class="fa-solid fa-phone"></i> Delivery: 5686.8113 
+        </li>
+        <li>
+          <i class="fa-solid fa-phone"></i> Fixo: 5686.2774 
+        </li>
+        <li>
+          <i class="fa-brands fa-whatsapp"></i> Whatsapp: 1193416143
+        </li>
+        <li>
+          <i class="fa-solid fa-envelope"></i> Email: viacapricontato@gmail.com
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-col links-col">
+      <h3>Links Úteis</h3>
+      <ul>
+        <li><a routerLink="/menu">Menu de Pizzas</a></li>
+        <li><a routerLink="/eventos">Eventos e Promoções</a></li>
+        <li><a href="https://www.viacapripizzaria.com.br" target="_blank">Site Oficial</a></li>
+        <li><a routerLink="/contato">Fale Conosco</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col location-col">
+      <h3>Horário e Local</h3>
+      <p class="hours">
+      Seg à Seg, das 18h às 23h.
+      </p>
+      <p style="font-size: 0.9rem; color: #ccc; margin-top: 10px;">
+        Rua Arlindo Veiga dos Santos, 92<br>Marajoara - SP
+      </p>
+    </div>
+  </div>
+
+  <div class="footer-copyright">
+    <p>&copy; {{ currentYear }} Via Capri Pizzaria. Todos os direitos reservados.</p>
+    <div class="social-icons">
+      <a href="https://instagram.com/viacapripizzaria" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+    </div>
+  </div>
+</footer>

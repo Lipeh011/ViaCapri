@@ -1,0 +1,87 @@
+<div class="dashboard-container">
+  
+  <header class="dash-header">
+    <div class="header-content">
+      <div class="brand-area">
+        <img src="assets/logo.png" alt="Via Capri" class="dash-logo">
+        <div class="welcome-text">
+          <span class="label">Área do Cliente</span>
+          <h2>Meus Pedidos</h2>
+        </div>
+      </div>
+
+      <nav class="dash-nav">
+        <a routerLink="/meu-painel" class="nav-item">
+          <i class="fa-solid fa-utensils"></i> Cardápio
+        </a>
+        <a routerLink="/historico-pedidos" class="nav-item active">
+          <i class="fa-solid fa-clock-rotate-left"></i> Pedidos
+        </a>
+        <a routerLink="/meu-perfil" class="nav-item">
+          <i class="fa-regular fa-user"></i> Perfil
+        </a>
+        </nav>
+    </div>
+  </header>
+
+  <main class="main-content single-column">
+    
+    <div class="page-header">
+      <h3><i class="fa-solid fa-receipt"></i> Histórico de Compras</h3>
+      <p>Acompanhe os detalhes dos seus pedidos anteriores.</p>
+    </div>
+
+    <div *ngIf="historico.length === 0" class="empty-state-large">
+      <div class="icon-circle">
+        <i class="fa-solid fa-pizza-slice"></i>
+      </div>
+      <h3>Você ainda não tem pedidos</h3>
+      <p>Experimente nossas deliciosas pizzas e veja seu histórico aqui.</p>
+      <a routerLink="/meu-painel" class="btn-primary">Ir para o Cardápio</a>
+    </div>
+
+    <div *ngIf="historico.length > 0" class="history-list">
+      
+      <div *ngFor="let pedido of historico" class="order-card">
+        
+        <div class="order-header">
+          <div class="date-info">
+            <i class="fa-regular fa-calendar"></i>
+            <div class="meta">
+              <span class="label">Data do Pedido</span>
+              <strong>{{ pedido.data | date:'dd/MM/yyyy' }}</strong>
+            </div>
+            <div class="meta">
+              <span class="label">Hora</span>
+              <strong>{{ pedido.data | date:'shortTime' }}</strong>
+            </div>
+          </div>
+          
+          <div class="order-status">
+            <span class="badge success"><i class="fa-solid fa-check"></i> Concluído</span>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="order-items">
+          <ul>
+            <li *ngFor="let item of pedido.itens">
+              <span class="item-qty">1x</span>
+              <span class="item-name">{{ item.nome }}</span>
+              <span class="item-price">{{ item.preco | currency:'BRL' }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="order-footer">
+          <span>Valor Total</span>
+          <strong class="total-price">{{ pedido.total | currency:'BRL' }}</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+</div>

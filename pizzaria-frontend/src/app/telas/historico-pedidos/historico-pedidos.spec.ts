@@ -1,0 +1,23 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { HistoricoPedidos } from './historico-pedidos';
+
+describe('HistoricoPedidos', () => {
+  let component: HistoricoPedidos;
+  let fixture: ComponentFixture<HistoricoPedidos>;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [HistoricoPedidos]
+    })
+    .compileComponents();
+
+    fixture = TestBed.createComponent(HistoricoPedidos);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

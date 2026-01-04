@@ -1,0 +1,66 @@
+<div class="admin-login-page">
+  
+  <div class="login-card">
+    
+    <div class="brand-header">
+      <img src="assets/logo.png" alt="Via Capri Admin" class="logo">
+      <div class="badge-restricted">
+        <i class="fa-solid fa-user-shield"></i> Área Restrita
+      </div>
+      <h2>Painel Administrativo</h2>
+      <p>Gestão Via Capri</p>
+    </div>
+
+    <form (ngSubmit)="fazerLogin()">
+      
+      <div class="input-group">
+        <label for="login">Usuário Administrador</label>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-user-tie"></i>
+          <input 
+            type="text" 
+            id="login" 
+            name="login"
+            placeholder="Digite seu usuário"
+            [(ngModel)]="loginData.login"
+            required
+            autocomplete="off"
+          >
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="senha">Senha de Acesso</label>
+        <div class="input-wrapper">
+          <i class="fa-solid fa-key"></i>
+          <input 
+            type="password" 
+            id="senha" 
+            name="senha"
+            placeholder="••••••••"
+            [(ngModel)]="loginData.senha"
+            required
+          >
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message">
+        <i class="fa-solid fa-circle-xmark"></i> {{ errorMessage }}
+      </div>
+
+      <button type="submit" class="btn-admin">
+        ACESSAR SISTEMA <i class="fa-solid fa-arrow-right-to-bracket"></i>
+      </button>
+
+      <div class="back-link">
+        <a routerLink="/">Voltar ao Site</a>
+      </div>
+
+    </form>
+  </div>
+
+  <div class="admin-footer">
+    <p>&copy; Sistema de Gestão Via Capri. Uso exclusivo.</p>
+  </div>
+
+</div>

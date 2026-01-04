@@ -1,0 +1,216 @@
+// --- Paleta Via Capri ---
+$italian-red: #ce2029;
+$italian-green: #008c45;
+$premium-gold: #d4af37;
+$bg-page: #f4f4f4;
+$white: #ffffff;
+$text-dark: #212529;
+$text-muted: #888;
+$font-title: 'Oswald', sans-serif;
+$font-body: 'Roboto', sans-serif;
+
+* { box-sizing: border-box; }
+
+.register-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: $bg-page;
+  padding: 40px 20px; // Um pouco mais de padding vertical pois o card é alto
+  font-family: $font-body;
+}
+
+.register-card {
+  display: flex;
+  width: 100%;
+  max-width: 1100px; // Um pouco mais largo para acomodar bem
+  background-color: $white;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  overflow: hidden;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+  }
+}
+
+// --- Lado Esquerdo (Formulário) ---
+.form-side {
+  flex: 1;
+  padding: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  @media (max-width: 768px) { padding: 40px 25px; }
+}
+
+.brand-header {
+  text-align: center;
+  margin-bottom: 30px;
+
+  .register-logo {
+    height: 70px; // Um pouco menor para ganhar espaço vertical
+    margin-bottom: 15px;
+  }
+
+  h2 {
+    font-family: $font-title;
+    font-size: 2rem;
+    color: $text-dark;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  p {
+    color: $text-muted;
+    font-size: 0.95rem;
+  }
+}
+
+.input-group {
+  margin-bottom: 18px; // Espaçamento compacto mas confortável
+
+  label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin-bottom: 6px;
+    margin-left: 5px;
+    text-transform: uppercase;
+  }
+
+  .input-wrapper {
+    position: relative;
+    
+    i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: $text-muted;
+      font-size: 1rem;
+      transition: color 0.3s;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 12px 12px 45px; // Padding ajustado
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background-color: #fcfcfc;
+      transition: all 0.3s;
+      color: $text-dark;
+
+      &:focus {
+        outline: none;
+        background-color: $white;
+        border-color: $italian-green;
+        box-shadow: 0 0 0 3px rgba(0, 140, 69, 0.1);
+      }
+      
+      &:focus + i { color: $italian-green; }
+    }
+  }
+}
+
+// --- Mensagens de Feedback ---
+.message {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  &.error {
+    background-color: #fdecec;
+    color: $italian-red;
+    border-left: 4px solid $italian-red;
+  }
+
+  &.success {
+    background-color: #e8f5e9; // Fundo verde claro
+    color: $italian-green;
+    border-left: 4px solid $italian-green;
+  }
+}
+
+.btn-register {
+  width: 100%;
+  padding: 15px;
+  background-color: $italian-red;
+  color: $white;
+  border: none;
+  border-radius: 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(206, 32, 41, 0.3);
+  margin-top: 10px;
+
+  &:hover {
+    background-color: darken($italian-red, 10%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(206, 32, 41, 0.4);
+  }
+}
+
+.login-link {
+  margin-top: 25px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: $text-muted;
+
+  a {
+    color: $italian-green;
+    font-weight: 700;
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+  }
+}
+
+// --- Lado Direito (Imagem) ---
+.image-side {
+  flex: 1; // 50% da largura
+  background-image: url('https://content.portaldofranchising.com.br/wp-content/uploads/2020/01/02164928/franquias-de-pizzaria.jpg');
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 60px;
+  min-height: 400px; // Garante altura no mobile se ficar em coluna
+
+  // Overlay
+  .image-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.3) 60%, rgba(0,0,0,0.8) 100%);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 40px;
+  }
+
+  blockquote {
+    color: $white;
+    font-family: $font-title;
+    font-size: 1.8rem;
+    text-align: center;
+    line-height: 1.4;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    border-left: 4px solid $premium-gold;
+    padding-left: 20px;
+    margin: 0;
+  }
+}

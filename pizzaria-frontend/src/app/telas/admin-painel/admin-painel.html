@@ -1,0 +1,127 @@
+<div class="admin-layout">
+  
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <img src="assets/logo.png" alt="Via Capri Admin" class="admin-logo">
+      <span>Admistração VIaCapri</span>
+    </div>
+
+    <nav class="sidebar-menu">
+      <a routerLink="/admin-painel" class="menu-item active">
+        <i class="fa-solid fa-pizza-slice"></i> Gerenciar Pizzas
+      </a>
+      <a routerLink="/gestao-usuarios" class="menu-item">
+        <i class="fa-solid fa-users-gear"></i> Gerenciar Usuários
+      </a>
+      </nav>
+
+    <div class="sidebar-footer">
+      <button (click)="logout()" class="btn-logout">
+        <i class="fa-solid fa-right-from-bracket"></i> Sair
+      </button>
+    </div>
+  </aside>
+
+  <main class="content-area">
+    
+    <header class="top-bar">
+      <h2>Painel de Produtos</h2>
+      <div class="user-info">
+        <span>Administrador</span>
+        <i class="fa-solid fa-circle-user"></i>
+      </div>
+    </header>
+
+    <div class="dashboard-grid">
+      
+      <section class="card form-card">
+        <div class="card-header">
+          <h3>
+            <i class="fa-solid" [ngClass]="pizzaEmEdicao.id ? 'fa-pen-to-square' : 'fa-plus-circle'"></i>
+            {{ pizzaEmEdicao.id ? 'Editar Produto' : 'Novo Produto' }}
+          </h3>
+        </div>
+        
+        <div class="card-body">
+          <form (ngSubmit)="salvarPizza()">
+            <div class="form-row">
+              <div class="form-group col-2">
+                <label for="nome">Nome da Pizza</label>
+                <input type="text" id="nome" [(ngModel)]="pizzaEmEdicao.nome" name="nome" placeholder="Ex: Calabresa Especial" required>
+              </div>
+              
+              <div class="form-group col-1">
+                <label for="preco">Preço (R$)</label>
+                <div class="input-icon">
+                  <span>R$</span>
+                  <input type="number" id="preco" [(ngModel)]="pizzaEmEdicao.preco" name="preco" placeholder="0.00" required>
+                </div>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="ingredientes">Lista de Ingredientes</label>
+              <textarea id="ingredientes" rows="3" [(ngModel)]="pizzaEmEdicao.ingredientes" name="ingredientes" placeholder="Descreva os ingredientes..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" *ngIf="pizzaEmEdicao.id" (click)="limparFormularioEAtualizar()" class="btn-cancel">
+                Cancelar
+              </button>
+              
+              <button type="submit" class="btn-save">
+                <i class="fa-solid fa-floppy-disk"></i>
+                {{ pizzaEmEdicao.id ? 'Salvar Alterações' : 'Cadastrar Pizza' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="card table-card">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-list-ul"></i> Cardápio Atual</h3>
+          <span class="badge-count">{{ pizzas.length }} Pizzas</span>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th width="50">ID</th>
+                <th>Pizza</th>
+                <th>Ingredientes</th>
+                <th width="100">Preço</th>
+                <th width="120" class="text-center">Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let pizza of pizzas">
+                <td class="id-col">#{{ pizza.id }}</td>
+                <td class="name-col">{{ pizza.nome }}</td>
+                <td class="desc-col">{{ pizza.ingredientes }}</td>
+                <td class="price-col">{{ pizza.preco | currency:'BRL' }}</td>
+                <td class="actions-col">
+                  <button (click)="carregarParaEditar(pizza)" class="btn-icon edit" title="Editar">
+                    <i class="fa-solid fa-pencil"></i>
+                  </button>
+                  <button (click)="deletarPizza(pizza.id)" class="btn-icon delete" title="Excluir">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+              
+              <tr *ngIf="pizzas.length === 0">
+                <td colspan="5" class="empty-row">
+                  <i class="fa-regular fa-folder-open"></i>
+                  Nenhuma pizza cadastrada.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
