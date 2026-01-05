@@ -100,5 +100,8 @@ public class ClienteController {
             return ResponseEntity.ok(clienteAtualizado);
 
         }).orElse(ResponseEntity.notFound().build()); // Retorna 404 se o ID não existir
+
     }
+
+
 }
